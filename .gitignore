@@ -1,0 +1,11 @@
+build/
+dist/
+doc/_build/
+htmlcov/
+*.log
+*.pyc
+*.egg-info/
+*.swp
+.coverage
+.coverage[.]*
+.tox
