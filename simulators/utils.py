@@ -37,13 +37,22 @@ def twos_to_int(binary_string):
     >>> twos_to_int(binary_string)
     7
     """
-    # Convert the binary string to integer without any representation
-    val = int(binary_string, 2)
-    # Check if the string represents a negative integer
-    if (val & (1 << (len(binary_string) - 1))) != 0:
-        # Perform two's complement
-        val = val - (1 << len(binary_string))
-    return val
+    if not binary_string:
+        return 0
+    
+    # Get the number of bits
+    n_bits = len(binary_string)
+    
+    # Convert binary string to integer
+    value = int(binary_string, 2)
+    
+    # Check if the most significant bit is 1 (negative number)
+    if binary_string[0] == '1':
+        # For negative numbers in two's complement:
+        # value = value - 2^n_bits
+        value = value - (1 << n_bits)
+    
+    return value
 
 
 def int_to_twos(val, n_bytes=4):
